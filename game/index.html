@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Plot · 阳光小园 — a gardening game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <h1><span class="sun">☀️</span> Sunny Plot · 阳光小园</h1>
+  <p class="subtitle">Plant, water, weed, chase the bugs away — and earn 500 coins in 14 days.</p>
+
+  <div id="hud">
+    <span class="pill">🪙 <b id="coins">60</b> coins</span>
+    <span class="pill">📅 Day <b id="day">1</b> / 14</span>
+    <span class="pill" id="weather">☀️ Sunny</span>
+    <span class="pill">🎯 Earned <b id="earned">0</b> / 500</span>
+    <div id="goalbar" title="Goal progress"><div id="goalf"></div></div>
+  </div>
+  <div id="cal"></div>
+
+  <div id="stage">
+    <canvas id="cv" width="960" height="560"></canvas>
+    <div class="overlay" id="titleCard">
+      <div class="card">
+        <div class="big">🌻🥕🍓</div>
+        <h2>Sunny Plot · 阳光小园</h2>
+        <p>Your little garden, your 14 days. Sow seeds, water them, pull weeds,
+        shoo away aphids, and harvest ripe crops to sell. Earn <b>500 coins</b>
+        before the season ends!</p>
+        <p class="keys">How to play — pick a seed below, click an empty bed to plant.
+        Pick the 💧 can and click a planted bed to water it. Watered crops grow
+        overnight. 🌿 weeds and 🐛 aphids appear each morning — clear them with
+        the shovel and the spray. Click a ripe crop to harvest and sell it.
+        Press <b>End the day</b> when you are done.</p>
+        <button id="startBtn">▶ Start planting</button>
+        <button class="ghost" id="howBtn">How to play</button>
+      </div>
+    </div>
+    <div class="overlay hidden" id="helpCard">
+      <div class="card">
+        <h2>🌱 How to play</h2>
+        <ul class="keys">
+          <li>🥕 <b>Carrot</b> 5 coins · 2 days · sells 12 — quick and cheap.</li>
+          <li>🥬 <b>Lettuce</b> 8 · 3 days · sells 20 — steady.</li>
+          <li>🌻 <b>Sunflower</b> 12 · 3 days · sells 30 — sunny and tall.</li>
+          <li>🍅 <b>Tomato</b> 15 · 4 days · sells 38 — needs patience.</li>
+          <li>🍓 <b>Strawberry</b> 20 · 5 days · sells 55 — sweet money.</li>
+          <li>🎃 <b>Pumpkin</b> 25 · 6 days · sells 80 — the big one.</li>
+          <li>💧 Watered crops grow 1 stage overnight. Two dry days in a row and a crop wilts.</li>
+          <li>🌧️ On rainy days the whole garden is watered for free.</li>
+          <li>🌿 Weeds and 🐛 aphids slow growth — clear them every morning.</li>
+          <li>🎯 Goal: earn 500 coins in 14 days. Ripe crops sparkle — click to harvest.</li>
+        </ul>
+        <button id="closeHelp">Got it!</button>
+      </div>
+    </div>
+    <div class="overlay hidden" id="dayCard">
+      <div class="card">
+        <h2 id="dayTitle">Day 1 done</h2>
+        <p id="dayBody"></p>
+        <button id="nextDayBtn">▶ Next day</button>
+      </div>
+    </div>
+    <div class="overlay hidden" id="endCard">
+      <div class="card">
+        <div class="big" id="endEmoji">🏆</div>
+        <h2 id="endTitle">Season complete!</h2>
+        <p id="endBody"></p>
+        <button id="againBtn">↻ Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="seeds"></div>
+  <div id="tools">
+    <button class="tool sel" data-tool="seed">🌱 Plant</button>
+    <button class="tool" data-tool="water">💧 Water</button>
+    <button class="tool" data-tool="shovel">⛏️ Weed</button>
+    <button class="tool" data-tool="spray">🧴 Spray bugs</button>
+    <button id="endday">🌙 End the day →</button>
+  </div>
+  <div id="msg">Pick a seed, then click an empty bed to plant it.</div>
+  <div id="log"><b>Garden ledger</b> — every coin, counted.</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

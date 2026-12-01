@@ -1,0 +1,72 @@
+/* Sunny Plot — garden game styles. Warm paper + soil palette, chunky buttons. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #f6e8c8;
+  color: #4a3220;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 10px;
+}
+#app { width: 980px; max-width: 100%; }
+h1 { font-size: 30px; letter-spacing: 1px; color: #2f6b2f; }
+h1 .sun { color: #e8a100; }
+.subtitle { color: #8a6a45; font-size: 14px; margin: 2px 0 8px; }
+#hud {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  background: #fff8e6; border: 2px solid #d9b96a; border-radius: 12px;
+  padding: 8px 12px; margin-bottom: 8px; font-size: 15px; font-weight: bold;
+}
+#hud .pill { background: #fff; border: 1px solid #e0c88f; border-radius: 999px; padding: 3px 10px; }
+#hud .pill b { color: #2f6b2f; }
+#goalbar { flex: 1 1 160px; height: 14px; background: #eadfc0; border-radius: 999px; overflow: hidden; border: 1px solid #d9b96a; }
+#goalf { height: 100%; width: 0%; background: linear-gradient(90deg, #7bc043, #2f9e44); transition: width .3s; }
+#cal { display: flex; gap: 3px; margin-bottom: 8px; }
+#cal span {
+  flex: 1; text-align: center; font-size: 11px; padding: 4px 0;
+  background: #fff8e6; border: 1px solid #e0c88f; border-radius: 6px; color: #8a6a45;
+}
+#cal span.done { background: #d9f0c0; color: #2f6b2f; }
+#cal span.today { background: #2f9e44; color: #fff; font-weight: bold; }
+#stage { position: relative; }
+canvas {
+  display: block; width: 100%; height: auto; border-radius: 14px;
+  border: 3px solid #8a6a45; background: #bfe3a0; cursor: pointer;
+}
+#seeds { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.seed, .tool, #endday {
+  border: 2px solid #d9b96a; background: #fff8e6; border-radius: 10px;
+  padding: 7px 10px; font-size: 14px; font-weight: bold; color: #4a3220; cursor: pointer;
+  font-family: inherit;
+}
+.seed small { display: block; font-weight: normal; font-size: 11px; color: #8a6a45; }
+.seed.sel, .tool.sel { background: #2f9e44; color: #fff; border-color: #2f6b2f; }
+.seed.sel small, .tool.sel small { color: #dff0d0; }
+.seed:disabled { opacity: .45; cursor: not-allowed; }
+#tools { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+#endday { margin-left: auto; background: #e8a100; border-color: #b97f00; color: #fff; font-size: 15px; padding: 9px 16px; }
+#msg { min-height: 22px; margin-top: 8px; font-size: 14px; color: #6b4a2a; }
+#log {
+  margin-top: 6px; background: #fff8e6; border: 1px solid #e0c88f; border-radius: 10px;
+  padding: 8px 12px; font-size: 13px; max-height: 92px; overflow-y: auto; line-height: 1.5;
+}
+#log b { color: #2f6b2f; }
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(60, 40, 10, .55); border-radius: 14px; z-index: 5;
+}
+.overlay.hidden { display: none; }
+.card {
+  background: #fff8e6; border: 3px solid #d9b96a; border-radius: 16px;
+  padding: 24px 28px; max-width: 560px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+.card h2 { font-size: 26px; color: #2f6b2f; margin-bottom: 8px; }
+.card p { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+.card .big { font-size: 44px; margin-bottom: 6px; }
+.card button {
+  background: #2f9e44; color: #fff; border: none; border-radius: 10px;
+  padding: 11px 22px; font-size: 16px; font-weight: bold; cursor: pointer; font-family: inherit;
+}
+.card button.ghost { background: #fff; color: #4a3220; border: 2px solid #d9b96a; }
+.keys { font-size: 13px; color: #8a6a45; text-align: left; }
+.keys li { margin: 3px 0; }
